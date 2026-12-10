@@ -62,7 +62,7 @@ DirectoryIndex index.php app/dist/index.html prototype/index.html index.html
     RewriteRule ^assets/(.*)$ app/dist/assets/$1 [L]
 
     # Explicit mapping for root favicons
-    RewriteRule ^(favicon\.(ico|png)|apple-touch-icon\.png)$ app/dist/$1 [L]
+    RewriteRule ^(favicon\.(ico|png|svg)|apple-touch-icon\.png)$ app/dist/$1 [L]
 
     # General check: If file exists inside app/dist/, serve it from app/dist/
     RewriteCond %{DOCUMENT_ROOT}/app/dist/$1 -f

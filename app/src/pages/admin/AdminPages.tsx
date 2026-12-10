@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from "react"
 import { Link, Outlet, useParams } from "react-router"
 import { AlertCircle, ArrowLeft, ArrowRight, Check, Clock3, ExternalLink, Eye, FileText, LogOut, MessageCircle, RefreshCcw, Search, WalletCards } from "lucide-react"
-import { AdminNav, StatusPill } from "../../components/ui"
+import { AdminNav, BrandIcon, StatusPill } from "../../components/ui"
 import { AdminAssistantPanel } from "../../components/AdminAssistantPanel"
 import { useOrderData } from "../../data/OrderContext"
 import type { OfferDraft, Order, WorkStatus } from "../../data/types"
@@ -10,7 +10,6 @@ import { authClient } from "../../lib/authClient"
 import { usePublicConfig } from "../../lib/publicConfig"
 import { buildWhatsAppLink } from "../../lib/whatsapp"
 import { toWitaInput } from "../../lib/datetime"
-import techreyIcon from "../../assets/techrey-icon.webp"
 
 const currentPayment = (order: Order) => {
   const offer = order.offers.at(-1)
@@ -49,7 +48,7 @@ export function AdminLayout() {
         <main className="admin-content">
           <div className="admin-topline">
             <div className="admin-topline-left">
-              <img src={techreyIcon} alt="" className="admin-topline-icon" />
+              <BrandIcon className="admin-topline-icon" />
               <span>TECHREY DIGITAL / CONTROL ROOM</span>
             </div>
             <div className="admin-topline-right">

@@ -127,7 +127,7 @@ try {
   await command("Page.navigate", { url: appUrl + "/" })
   await waitFor("document.querySelector('.site-nav') && document.querySelector('.home-hero')", "beranda desktop")
   await waitFor("document.querySelector('canvas') || document.querySelector('.hero-fallback')?.naturalWidth", "visual hero")
-  const desktop = await evaluate("({width: innerWidth, scrollWidth: document.documentElement.scrollWidth, logo: Boolean(document.querySelector('.brand img')), canvas: document.querySelectorAll('canvas').length, fallback: Boolean(document.querySelector('.hero-fallback')?.naturalWidth), adminInPublicNav: [...document.querySelectorAll('.site-nav-links a')].some((item) => item.textContent.trim() === 'Admin')})")
+  const desktop = await evaluate("({width: innerWidth, scrollWidth: document.documentElement.scrollWidth, logo: Boolean(document.querySelector('.brand .brand-logo')), canvas: document.querySelectorAll('canvas').length, fallback: Boolean(document.querySelector('.hero-fallback')?.naturalWidth), adminInPublicNav: [...document.querySelectorAll('.site-nav-links a')].some((item) => item.textContent.trim() === 'Admin')})")
   if (desktop.width !== 1440 || desktop.scrollWidth > 1456 || !desktop.logo || (!desktop.canvas && !desktop.fallback) || desktop.adminInPublicNav) {
     throw new Error("Tampilan desktop atau navigasi publik gagal: " + JSON.stringify(desktop))
   }
