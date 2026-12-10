@@ -9,7 +9,7 @@ export function FloatingWhatsApp() {
   // Halaman admin tidak membutuhkan CTA publik; halaman pemesanan sudah memiliki CTA WhatsApp sendiri.
   if (pathname.startsWith("/admin") || pathname === "/pesan") return null
 
-  const whatsappNumber = publicConfig.whatsapp.number || "6285198262541"
+  const whatsappNumber = publicConfig.whatsapp.number || "6285945501379"
   const defaultHref =
     publicConfig.whatsapp.href ||
     `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Halo Techrey Digital, saya ingin bertanya dan konsultasi mengenai kebutuhan digital.")}`

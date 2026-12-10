@@ -10,7 +10,7 @@ try {
   if (error?.code !== "ENOENT") throw error
 }
 
-const whatsappNumber = (process.env.WHATSAPP_NUMBER || "6285198262541").replace(/\D/g, "")
+const whatsappNumber = (process.env.WHATSAPP_NUMBER || "6285945501379").replace(/\D/g, "")
 const qrisImagePath = process.env.QRIS_IMAGE_PATH ? resolve(root, process.env.QRIS_IMAGE_PATH) : ""
 const qrisExtension = extname(qrisImagePath).toLowerCase()
 

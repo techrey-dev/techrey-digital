@@ -144,7 +144,7 @@ function ShowcaseFrame({ project }: { project: PortfolioProject }) {
         href={project.url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Buka website ${project.domain} di tab baru`}
+        aria-label={`Buka ${project.domain} di tab baru`}
         style={{ rotateX, scale, y }}
       >
         <div className="showcase-bar">
@@ -156,7 +156,7 @@ function ShowcaseFrame({ project }: { project: PortfolioProject }) {
           <motion.img
             key={project.domain}
             src={project.image}
-            alt={`Tampilan beranda website ${project.domain}`}
+            alt={`Tampilan beranda ${project.domain}`}
             loading="lazy"
             decoding="async"
             width={1502}
@@ -225,6 +225,22 @@ export function HomePage() {
   const config = usePublicConfig()
   const [projectIndex, setProjectIndex] = useState(0)
   const project = PORTFOLIO[projectIndex]
+  // The showcase moves to the next project when the active tab's progress bar fills up. The bar (and so
+  // the rotation) pauses while a mouse is over the showcase, while it has focus, and while it is off screen.
+  const reduceMotion = useReducedMotion()
+  const showcaseRef = useRef<HTMLDivElement>(null)
+  const [showcaseOnScreen, setShowcaseOnScreen] = useState(false)
+  const [showcaseHeld, setShowcaseHeld] = useState(false)
+  const autoRotate = !reduceMotion && PORTFOLIO.length > 1
+  const showcaseRunning = autoRotate && showcaseOnScreen && !showcaseHeld
+
+  useEffect(() => {
+    const node = showcaseRef.current
+    if (!node || !autoRotate) return
+    const observer = new IntersectionObserver(([entry]) => setShowcaseOnScreen(entry.isIntersecting), { threshold: 0.35 })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [autoRotate])
 
   useEffect(() => {
     if (!hash) return
@@ -333,15 +349,31 @@ export function HomePage() {
 
         {/* ─── Hasil kerja ──────────────────────────────────────────── */}
         <section className="home-section home-work" id="hasil">
-          <div className="shell-width">
+          <div
+            className="shell-width"
+            ref={showcaseRef}
+            onPointerEnter={(event) => { if (event.pointerType === "mouse") setShowcaseHeld(true) }}
+            onPointerLeave={(event) => { if (event.pointerType === "mouse") setShowcaseHeld(false) }}
+            onFocus={() => setShowcaseHeld(true)}
+            onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setShowcaseHeld(false) }}
+          >
             <motion.header className="home-heading" {...reveal}>
               <span className="section-tag">02 — Hasil kerja</span>
-              <h2>Website yang sudah live dan dipakai.</h2>
+              <h2>Website dan software yang sudah live dan dipakai.</h2>
             </motion.header>
             <div className="showcase-tabs" role="group" aria-label="Pilih proyek">
               {PORTFOLIO.map((item, index) => (
                 <button key={item.domain} type="button" aria-pressed={index === projectIndex} onClick={() => setProjectIndex(index)}>
                   {item.name}
+                  {autoRotate && index === projectIndex && (
+                    <span
+                      key={projectIndex}
+                      className="showcase-progress"
+                      aria-hidden="true"
+                      style={{ animationPlayState: showcaseRunning ? "running" : "paused" }}
+                      onAnimationEnd={() => setProjectIndex((current) => (current + 1) % PORTFOLIO.length)}
+                    />
+                  )}
                 </button>
               ))}
             </div>

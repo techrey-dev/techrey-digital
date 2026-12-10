@@ -369,6 +369,13 @@
 .showcase-tabs button:hover { border-color: rgba(255, 255, 255, .5); color: #FFFFFF; }
 .showcase-tabs button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--navy); }
 .showcase-tabs button:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.showcase-tabs button { position: relative; overflow: hidden; }
+/* Fills over 6s on the active tab; when it ends the showcase moves to the next project. */
+.showcase-progress {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--navy); opacity: .55;
+  transform-origin: left center; animation: showcase-progress 6s linear forwards;
+}
+@keyframes showcase-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .showcase-frame {
   position: relative; display: block; overflow: hidden; border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, .12); background: #0A1024;
