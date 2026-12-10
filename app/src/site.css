@@ -359,6 +359,16 @@
 .home-work .section-tag { color: var(--lime); }
 .home-work .section-tag::before { box-shadow: none; }
 .showcase-stage { perspective: 1400px; }
+/* Project switcher above the frame: one pill per site in src/data/portfolio.ts. */
+.showcase-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
+.showcase-tabs button {
+  min-height: 44px; padding: 10px 20px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, .22); background: transparent; color: #C3CADC;
+  font: inherit; font-size: .92rem; font-weight: 700; transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.showcase-tabs button:hover { border-color: rgba(255, 255, 255, .5); color: #FFFFFF; }
+.showcase-tabs button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--navy); }
+.showcase-tabs button:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
 .showcase-frame {
   position: relative; display: block; overflow: hidden; border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, .12); background: #0A1024;
@@ -376,6 +386,9 @@
   background: rgba(255, 255, 255, .06); color: #B7C0D8; text-align: center;
   font-family: var(--font-mono); font-size: .76rem;
 }
+/* Fixed ratio so the frame keeps its height while screenshots cross-fade. */
+.showcase-shot { position: relative; aspect-ratio: 1502 / 803; overflow: hidden; }
+.showcase-frame .showcase-shot img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
 .showcase-frame img { width: 100%; height: auto; transition: transform .6s cubic-bezier(.22, 1, .36, 1), filter .4s ease; }
 .showcase-hover {
   position: absolute; left: 50%; top: 55%; padding: 12px 20px; border-radius: 14px;

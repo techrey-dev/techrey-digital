@@ -6,7 +6,7 @@ import { HeroExperience } from "../components/HeroExperience"
 import { PublicLayout } from "../components/ui"
 import { SERVICES, type ServiceName } from "../data/types"
 import { usePublicConfig } from "../lib/publicConfig"
-import pettaSite from "../assets/portfolio/petta-site.webp"
+import { PORTFOLIO, type PortfolioProject } from "../data/portfolio"
 
 const serviceContent: Record<ServiceName, { icon: typeof FileText; body: string; price: string; kinds?: string[] }> = {
   "Dokumen & Penulisan": { icon: FileText, body: "Ketik ulang, rapikan format makalah atau laporan, perbaiki bahasa, sampai daftar pustaka.", price: "Mulai Rp25rb" },
@@ -130,7 +130,7 @@ function WordRotator() {
   )
 }
 
-function ShowcaseFrame() {
+function ShowcaseFrame({ project }: { project: PortfolioProject }) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] })
   const rotateX = useTransform(scrollYProgress, [0, 1], [18, 0])
@@ -141,17 +141,33 @@ function ShowcaseFrame() {
     <div className="showcase-stage" ref={ref}>
       <motion.a
         className="showcase-frame"
-        href="https://pettadesain.id"
+        href={project.url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Buka website pettadesain.id di tab baru"
+        aria-label={`Buka website ${project.domain} di tab baru`}
         style={{ rotateX, scale, y }}
       >
         <div className="showcase-bar">
           <span className="showcase-dots"><i /><i /><i /></span>
-          <span className="showcase-url">pettadesain.id</span>
+          <span className="showcase-url">{project.domain}</span>
         </div>
-        <img src={pettaSite} alt="Tampilan beranda website pettadesain.id" loading="lazy" decoding="async" width={1502} height={803} />
+        <div className="showcase-shot">
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={project.domain}
+            src={project.image}
+            alt={`Tampilan beranda website ${project.domain}`}
+            loading="lazy"
+            decoding="async"
+            width={1502}
+            height={803}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          />
+        </AnimatePresence>
+        </div>
         <span className="showcase-hover">Buka website <ArrowUpRight /></span>
       </motion.a>
     </div>
@@ -207,6 +223,8 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
 export function HomePage() {
   const { hash } = useLocation()
   const config = usePublicConfig()
+  const [projectIndex, setProjectIndex] = useState(0)
+  const project = PORTFOLIO[projectIndex]
 
   useEffect(() => {
     if (!hash) return
@@ -320,14 +338,21 @@ export function HomePage() {
               <span className="section-tag">02 — Hasil kerja</span>
               <h2>Website yang sudah live dan dipakai.</h2>
             </motion.header>
-            <ShowcaseFrame />
+            <div className="showcase-tabs" role="group" aria-label="Pilih proyek">
+              {PORTFOLIO.map((item, index) => (
+                <button key={item.domain} type="button" aria-pressed={index === projectIndex} onClick={() => setProjectIndex(index)}>
+                  {item.name}
+                </button>
+              ))}
+            </div>
+            <ShowcaseFrame project={project} />
             <motion.div className="showcase-meta" {...reveal}>
               <div>
-                <strong>PETTA Desain</strong>
-                <span>Website studio arsitektur · Kendari</span>
+                <strong>{project.name}</strong>
+                <span>{project.kind}</span>
               </div>
-              <a className="btn-brand" href="https://pettadesain.id" target="_blank" rel="noopener noreferrer">
-                Kunjungi pettadesain.id <ArrowUpRight />
+              <a className="btn-brand" href={project.url} target="_blank" rel="noopener noreferrer">
+                Kunjungi {project.domain} <ArrowUpRight />
               </a>
             </motion.div>
           </div>
