@@ -68,7 +68,7 @@
   backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
   box-shadow: 0 14px 40px rgba(13, 20, 48, .12);
 }
-.site-nav .brand img { width: 124px; }
+.site-nav .brand-logo { width: 116px; }
 
 .site-nav-links {
   display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 999px;
@@ -454,7 +454,7 @@
 @media (max-width: 600px) {
   .site-nav-wrap { padding: 10px 12px 0; }
   .site-nav { height: 60px; padding: 0 8px 0 14px; border-radius: 20px; }
-  .site-nav .brand img { width: 104px; }
+  .site-nav .brand-logo { width: 98px; }
   .home-section { padding-top: 84px; }
   .home-heading { margin-bottom: 32px; }
   .home-hero { padding: 28px 0 56px; gap: 40px; }

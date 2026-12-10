@@ -7,13 +7,34 @@ import type { PaymentStatus, WorkStatus } from "../data/types"
 import { paymentLabels, statusTone, workLabels } from "../lib/format"
 import { authClient } from "../lib/authClient"
 import { usePublicConfig } from "../lib/publicConfig"
-import techreyLogo from "../assets/techrey-logo.webp"
-import techreyLogoWhite from "../assets/techrey-logo-white.webp"
+/* Logo mark: blue square with a folded lime corner and an angular "t" (same shapes as public/favicon.svg). */
+function BrandMarkShapes() {
+  return (
+    <>
+      <path d="M30 2H70L106 38V78Q106 106 78 106H30Q2 106 2 78V30Q2 2 30 2Z" fill="#2854FF" />
+      <path d="M80 2H94Q106 2 106 14V28Z" fill="#C9F66C" />
+      <path d="M44 34L56 22V40H66V51H56V71H68V82H55L44 71V51H32V40H44Z" fill="#FFFFFF" />
+    </>
+  )
+}
+
+export function BrandIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 108 108" aria-hidden="true" focusable="false">
+      <BrandMarkShapes />
+    </svg>
+  )
+}
 
 export function Brand({ compact = false, variant = "default" }: { compact?: boolean; variant?: "default" | "light" }) {
+  const light = variant === "light"
   return (
-    <Link className={`brand${compact ? " brand-compact" : ""}${variant === "light" ? " brand-light" : ""}`} to="/" aria-label="Techrey Digital, beranda">
-      <img src={variant === "light" ? techreyLogoWhite : techreyLogo} alt="" aria-hidden="true" />
+    <Link className={`brand${compact ? " brand-compact" : ""}${light ? " brand-light" : ""}`} to="/" aria-label="Techrey Digital, beranda">
+      <svg className="brand-logo" viewBox="0 0 356 108" aria-hidden="true" focusable="false">
+        <BrandMarkShapes />
+        <text x="126" y="62" fontFamily="'Plus Jakarta Sans', sans-serif" fontWeight="800" fontSize="62" letterSpacing="-2" fill={light ? "#FFFFFF" : "#121A33"}>techrey</text>
+        <text x="129" y="98" fontFamily="'Plus Jakarta Sans', sans-serif" fontWeight="700" fontSize="19" letterSpacing="8" fill={light ? "#C9F66C" : "#2854FF"}>DIGITAL</text>
+      </svg>
     </Link>
   )
 }

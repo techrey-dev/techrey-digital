@@ -58,8 +58,8 @@ button:disabled { cursor: not-allowed; opacity: .48; transform: none !important;
 /* ─── Brand & shared controls ─────────────────────────────────────── */
 
 .brand { display: inline-flex; align-items: center; flex: 0 0 auto; }
-.brand img { width: 140px; height: auto; }
-.brand-compact img { width: 120px; }
+.brand-logo { display: block; width: 128px; height: auto; overflow: visible; }
+.brand-compact .brand-logo { width: 112px; }
 
 .menu-button {
   display: none; width: 40px; height: 40px;
@@ -293,7 +293,6 @@ input::placeholder, textarea::placeholder { color: #8e9aae; }
 .admin-frame { min-height: calc(100vh - 34px); display: grid; grid-template-columns: 230px minmax(0, 1fr); }
 .admin-sidebar { min-height: calc(100vh - 34px); padding: 31px 20px; position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; background: var(--navy); color: white; }
 .admin-sidebar .brand { margin-bottom: 48px; }
-.admin-sidebar .brand-mark { box-shadow: 4px 4px 0 #253a67; }
 .admin-sidebar .brand small { color: #aebbd4; }
 .admin-sidebar .admin-kicker { margin: 0 10px 12px; color: #7588b0; font-size: .6rem; font-weight: 800; letter-spacing: .16em; }
 .admin-sidebar nav { display: grid; gap: 7px; }
@@ -316,7 +315,7 @@ input::placeholder, textarea::placeholder { color: #8e9aae; }
 .admin-content { min-width: 0; }
 .admin-topline { height: 68px; padding: 0 32px; border-bottom: 1px solid #dce3ed; display: flex; justify-content: space-between; align-items: center; background: white; color: #7a879c; font-size: .66rem; letter-spacing: .08em; }
 .admin-topline-left { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-.admin-topline-icon { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; }
+.admin-topline-icon { width: 22px; height: 22px; flex-shrink: 0; }
 .admin-topline-right { display: flex; align-items: center; gap: 14px; }
 .admin-email-tag { color: #64748b; font-size: .72rem; font-weight: 600; }
 .admin-topline-logout { display: inline-flex; align-items: center; gap: 6px; background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 4px 10px; border-radius: 7px; font-size: .7rem; font-weight: 750; cursor: pointer; transition: all .15s ease; }
@@ -555,7 +554,7 @@ input::placeholder, textarea::placeholder { color: #8e9aae; }
   .admin-frame { display: block; }
   .admin-sidebar { min-height: 0; padding: 10px 14px; position: sticky; top: 0; z-index: 50; display: block; box-shadow: 0 5px 18px #06102d2e; }
   .admin-sidebar .brand { margin: 0; }
-  .admin-sidebar .brand img { width: 112px; }
+  .admin-sidebar .brand-logo { width: 104px; }
   .admin-kicker, .admin-sidebar-bottom { display: none; }
   .admin-sidebar .admin-brand-row { display: flex; justify-content: space-between; align-items: center; }
   .admin-sidebar .admin-menu { display: none; }
