@@ -24,6 +24,7 @@ import { orderDeadline } from "../lib/datetime"
 
 const serviceHints: Record<ServiceName, string> = {
   "Dokumen & Penulisan": "Sebutkan jumlah halaman, materi yang ada, dan pedoman format penulisan.",
+  "Karya Ilmiah & Akademik": "Sebutkan jenis karya, jenjang, tahap yang sedang dikerjakan, dan pedoman kampus atau jurnal.",
   "PPT & Presentasi": "Sebutkan materi sumber, jumlah slide yang diinginkan, dan gaya presentasi.",
   "Coding & Website": "Jelaskan fitur, tampilan, bahasa/framework, dan referensi contoh bila ada.",
   "Bantuan & Review Tugas": "Sebutkan mata kuliah/pelajaran dan topik atau kendala yang ingin dibahas.",

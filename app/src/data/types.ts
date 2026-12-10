@@ -1,5 +1,6 @@
 export const SERVICES = [
   "Dokumen & Penulisan",
+  "Karya Ilmiah & Akademik",
   "PPT & Presentasi",
   "Coding & Website",
   "Bantuan & Review Tugas",

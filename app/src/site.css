@@ -315,7 +315,16 @@
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 /* ─── Services ────────────────────────────────────────────────────── */
-.services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+/* The academic card lists its kinds, so it runs down two rows beside the four other services. */
+.service-feature { grid-row: span 2; }
+.service.service-feature > a { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+.service.service-feature > a:hover { border-color: var(--lime); }
+.service.service-feature p { color: #C3CADC; }
+.service.service-feature .service-price { background: rgba(255, 255, 255, .1); color: #FFFFFF; }
+.service.service-feature .service-go { color: var(--lime); }
+.service-kinds { margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.service-kinds li { padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); font-size: .82rem; font-weight: 600; }
 .service > a {
   height: 100%; min-height: 320px; padding: 26px; border-radius: 22px;
   display: flex; flex-direction: column;
@@ -432,6 +441,7 @@
 /* ─── Responsive ──────────────────────────────────────────────────── */
 @media (max-width: 1100px) {
   .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-feature { grid-row: auto; grid-column: 1 / -1; order: -1; }
   .site-nav-links a { padding: 0 12px; }
   .site-nav-user-name { display: none; }
 }

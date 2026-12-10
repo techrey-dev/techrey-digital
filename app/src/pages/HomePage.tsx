@@ -1,23 +1,29 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { Link, useLocation } from "react-router"
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react"
-import { ArrowDownRight, ArrowUpRight, Braces, Check, FileText, MessageCircle, Plus, Presentation } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight, Braces, Check, FileText, GraduationCap, MessageCircle, Plus, Presentation } from "lucide-react"
 import { HeroExperience } from "../components/HeroExperience"
 import { PublicLayout } from "../components/ui"
 import { SERVICES, type ServiceName } from "../data/types"
 import { usePublicConfig } from "../lib/publicConfig"
 import pettaSite from "../assets/portfolio/petta-site.webp"
 
-const serviceContent: Record<ServiceName, { icon: typeof FileText; body: string; price: string }> = {
+const serviceContent: Record<ServiceName, { icon: typeof FileText; body: string; price: string; kinds?: string[] }> = {
   "Dokumen & Penulisan": { icon: FileText, body: "Ketik ulang, rapikan format makalah atau laporan, perbaiki bahasa, sampai daftar pustaka.", price: "Mulai Rp25rb" },
+  "Karya Ilmiah & Akademik": {
+    icon: GraduationCap,
+    body: "Pendampingan menyusun karya ilmiah dari struktur, metode, bahasa, sampai format dan sitasi, sesuai pedoman kampus atau jurnal.",
+    price: "Sesuai jenjang",
+    kinds: ["Makalah", "Essay / paper", "Artikel jurnal SINTA 1–4", "Laporan / proposal", "Dampingan skripsi", "Dampingan tesis", "Dampingan disertasi"],
+  },
   "PPT & Presentasi": { icon: Presentation, body: "Materi mentah jadi slide yang runtut, enak dilihat, dan gampang dipresentasikan.", price: "Mulai Rp50rb" },
   "Coding & Website": { icon: Braces, body: "Website usaha atau portofolio, perbaikan error, dan fitur tambahan dengan kode yang rapi.", price: "Sesuai fitur" },
   "Bantuan & Review Tugas": { icon: Check, body: "Bahas soal, cek jawaban, dan pahami materi atau kode tanpa mengambil alih tanggung jawabmu.", price: "Mulai Rp30rb" },
 }
 
-const ROTATING_WORDS = ["makalah & laporan", "slide presentasi", "website usaha", "error di kodemu"]
+const ROTATING_WORDS = ["makalah & laporan", "skripsi & jurnal", "slide presentasi", "website usaha", "error di kodemu"]
 
-const MARQUEE_ITEMS = ["Dokumen", "Presentasi", "Website", "Coding", "Review tugas", "Bug fix"]
+const MARQUEE_ITEMS = ["Dokumen", "Skripsi", "Jurnal SINTA", "Presentasi", "Website", "Coding", "Review tugas", "Bug fix"]
 
 const STEPS = [
   { title: "Ceritakan", body: "Pilih layanan, tulis kebutuhan, lampirkan materi, dan tentukan tenggat." },
@@ -280,14 +286,14 @@ export function HomePage() {
         <section className="home-section shell-width" id="layanan">
           <motion.header className="home-heading" {...reveal}>
             <span className="section-tag">01 — Layanan</span>
-            <h2>Empat hal yang paling sering bikin pusing.</h2>
+            <h2>Lima hal yang paling sering bikin pusing.</h2>
           </motion.header>
           <div className="services">
             {SERVICES.map((service, index) => {
               const item = serviceContent[service]
               const Icon = item.icon
               return (
-                <motion.article className="service" key={service} {...reveal} transition={{ ...reveal.transition, delay: index * 0.08 }}>
+                <motion.article className={`service${item.kinds ? " service-feature" : ""}`} key={service} {...reveal} transition={{ ...reveal.transition, delay: index * 0.08 }}>
                   <Link to={`/pesan?layanan=${encodeURIComponent(service)}`}>
                     <div className="service-top">
                       <span className="service-icon"><Icon /></span>
@@ -295,6 +301,7 @@ export function HomePage() {
                     </div>
                     <h3>{service}</h3>
                     <p>{item.body}</p>
+                    {item.kinds && <ul className="service-kinds" aria-label="Jenis karya">{item.kinds.map((kind) => <li key={kind}>{kind}</li>)}</ul>}
                     <span className="service-go">Pesan <ArrowUpRight /></span>
                   </Link>
                 </motion.article>
