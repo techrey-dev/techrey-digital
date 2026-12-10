@@ -6,7 +6,7 @@ import { HeroExperience } from "../components/HeroExperience"
 import { PublicLayout } from "../components/ui"
 import { SERVICES, type ServiceName } from "../data/types"
 import { usePublicConfig } from "../lib/publicConfig"
-import pettaSite from "../assets/portfolio/petta-site.jpg"
+import pettaSite from "../assets/portfolio/petta-site.webp"
 
 const serviceContent: Record<ServiceName, { icon: typeof FileText; body: string; price: string }> = {
   "Dokumen & Penulisan": { icon: FileText, body: "Ketik ulang, rapikan format makalah atau laporan, perbaiki bahasa, sampai daftar pustaka.", price: "Mulai Rp25rb" },
@@ -145,7 +145,7 @@ function ShowcaseFrame() {
           <span className="showcase-dots"><i /><i /><i /></span>
           <span className="showcase-url">pettadesain.id</span>
         </div>
-        <img src={pettaSite} alt="Tampilan beranda website pettadesain.id" loading="lazy" width={1502} height={803} />
+        <img src={pettaSite} alt="Tampilan beranda website pettadesain.id" loading="lazy" decoding="async" width={1502} height={803} />
         <span className="showcase-hover">Buka website <ArrowUpRight /></span>
       </motion.a>
     </div>

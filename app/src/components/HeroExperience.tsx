@@ -13,7 +13,7 @@ function canRenderWebGL() {
 }
 
 function Fallback() {
-  return <img className="hero-fallback" src={fallbackImage} alt="Ilustrasi perangkat kerja digital untuk dokumen, presentasi, dan coding" />
+  return <img className="hero-fallback" src={fallbackImage} fetchPriority="high" decoding="async" alt="Ilustrasi perangkat kerja digital untuk dokumen, presentasi, dan coding" />
 }
 
 class SceneErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -22,23 +22,49 @@ class SceneErrorBoundary extends Component<{ children: ReactNode }, { failed: bo
   render() { return this.state.failed ? <Fallback /> : this.props.children }
 }
 
+// The 3D scene (three.js, ~230 KB gzipped) is only worth it on large screens. Phones, data savers and
+// reduced-motion users get the still image, which is also what everyone sees while the scene loads.
+const LARGE_SCREEN = "(min-width: 1024px)"
+
+function whenIdle(callback: () => void) {
+  const idle = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback
+  if (idle) {
+    const id = idle(callback, { timeout: 2500 })
+    return () => window.cancelIdleCallback?.(id)
+  }
+  const id = window.setTimeout(callback, 1200)
+  return () => window.clearTimeout(id)
+}
+
 export function HeroExperience() {
   const webgl = useMemo(() => canRenderWebGL(), [])
-  const [compact, setCompact] = useState(() => window.matchMedia("(max-width: 760px)").matches)
+  const [large, setLarge] = useState(() => window.matchMedia(LARGE_SCREEN).matches)
+  const [ready, setReady] = useState(false)
   const preferLite = window.matchMedia("(prefers-reduced-motion: reduce)").matches || Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData)
+  const useScene = webgl && !preferLite && large
 
   useEffect(() => {
-    const media = window.matchMedia("(max-width: 760px)")
-    const update = () => setCompact(media.matches)
+    const media = window.matchMedia(LARGE_SCREEN)
+    const update = () => setLarge(media.matches)
     media.addEventListener("change", update)
     return () => media.removeEventListener("change", update)
   }, [])
 
-  if (!webgl || preferLite) return <Fallback />
+  // Start downloading the scene only after the page has finished loading and the browser is idle.
+  useEffect(() => {
+    if (!useScene || ready) return
+    let cancelIdle = () => {}
+    const start = () => { cancelIdle = whenIdle(() => setReady(true)) }
+    if (document.readyState === "complete") start()
+    else window.addEventListener("load", start, { once: true })
+    return () => { window.removeEventListener("load", start); cancelIdle() }
+  }, [useScene, ready])
+
+  if (!useScene || !ready) return <Fallback />
   return (
     <SceneErrorBoundary>
-      <Suspense fallback={<div className="scene-loading" aria-label="Memuat objek 3D"><span className="state-spinner" /><span>Menyiapkan meja digital…</span></div>}>
-        <LazyHeroScene compact={compact} />
+      <Suspense fallback={<Fallback />}>
+        <LazyHeroScene compact={false} />
       </Suspense>
     </SceneErrorBoundary>
   )

@@ -17,8 +17,15 @@ if (isDevelopment) {
   const dist = join(root, "dist")
   if (!existsSync(dist)) throw new Error("Folder dist belum tersedia. Jalankan npm run build terlebih dahulu.")
   const express = await import("express")
-  app.use(express.default.static(dist))
-  app.use((request, response, next) => request.method === "GET" ? response.sendFile(join(dist, "index.html")) : next())
+  // Hashed build files never change under the same name: let browsers keep them for a year.
+  app.use("/assets", express.default.static(join(dist, "assets"), { immutable: true, maxAge: "1y", index: false }))
+  // Everything else (favicons, index.html) is revalidated so a new deploy shows up at once.
+  app.use(express.default.static(dist, { maxAge: 0, setHeaders: (response) => response.setHeader("Cache-Control", "no-cache") }))
+  app.use((request, response, next) => {
+    if (request.method !== "GET" && request.method !== "HEAD") return next()
+    response.setHeader("Cache-Control", "no-cache")
+    response.sendFile(join(dist, "index.html"))
+  })
 }
 
 const host = process.env.HOST || "127.0.0.1"

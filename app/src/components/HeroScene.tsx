@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
 import { ContactShadows, Float, RoundedBox } from "@react-three/drei"
 import * as THREE from "three"
@@ -90,13 +90,25 @@ function DigitalDesk({ reducedMotion, compact }: { reducedMotion: boolean; compa
 
 export function HeroSceneCanvas({ compact = false }: { compact?: boolean }) {
   const reducedMotion = Boolean(useReducedMotion())
+  // Stop drawing frames while the hero is scrolled out of view or the tab is hidden.
+  const wrapper = useRef<HTMLDivElement>(null)
+  const [onScreen, setOnScreen] = useState(true)
+  useEffect(() => {
+    const node = wrapper.current
+    if (!node) return
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting))
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+  const frameloop = reducedMotion ? "demand" : onScreen ? "always" : "never"
   return (
+    <div ref={wrapper} style={{ width: "100%", height: "100%" }}>
     <Canvas
       aria-label="Objek 3D perangkat kerja digital yang mengikuti gerak pointer"
       camera={{ position: [0, compact ? 0.18 : 0.35, compact ? 5.1 : 5.6], fov: compact ? 48 : 42 }}
       dpr={reducedMotion ? 1 : [1, 1.5]}
-      frameloop={reducedMotion ? "demand" : "always"}
-      gl={{ antialias: !reducedMotion, alpha: true, powerPreference: "high-performance" }}
+      frameloop={frameloop}
+      gl={{ antialias: !reducedMotion, alpha: true, powerPreference: "default" }}
     >
       <ambientLight intensity={1.5} />
       <directionalLight position={[4, 6, 5]} intensity={3.2} color="#ffffff" />
@@ -104,5 +116,6 @@ export function HeroSceneCanvas({ compact = false }: { compact?: boolean }) {
       <DigitalDesk reducedMotion={reducedMotion} compact={compact} />
       <ContactShadows position={[0, -1.1, 0]} opacity={0.32} scale={6.5} blur={2.4} far={3.5} resolution={reducedMotion ? 128 : 256} />
     </Canvas>
+    </div>
   )
 }
