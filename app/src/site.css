@@ -54,17 +54,17 @@
 /* ─── Header ──────────────────────────────────────────────────────────
    Light, split layout: logo / floating link capsule / actions. On scroll the three parts merge into one
    glass bar. A liquid blob (.nav-blob) follows the hovered link or the section in view and keeps wobbling. */
-.site-nav-wrap { position: sticky; top: 0; z-index: 100; padding: 16px 20px 0; transition: padding .3s ease; }
-.site-nav-wrap.is-scrolled { padding-top: 10px; }
+/* The bar keeps its size when it merges, so nothing below it moves while scrolling. */
+.site-nav-wrap { position: sticky; top: 0; z-index: 100; padding: 16px 20px 0; }
 .site-nav {
   position: relative; width: min(1240px, 100%); height: 64px; margin-inline: auto;
   padding: 0 8px 0 18px; border-radius: 24px;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
   background: transparent; border: 1px solid transparent;
-  transition: background .35s ease, border-color .35s ease, box-shadow .35s ease, height .3s ease;
+  transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
 }
 .is-scrolled .site-nav {
-  height: 60px; background: rgba(255, 255, 255, .8); border-color: rgba(18, 26, 51, .08);
+  background: rgba(255, 255, 255, .8); border-color: rgba(18, 26, 51, .08);
   backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
   box-shadow: 0 14px 40px rgba(13, 20, 48, .12);
 }
@@ -315,7 +315,16 @@
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 /* ─── Services ────────────────────────────────────────────────────── */
-.services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+/* The academic card lists its kinds, so it runs down two rows beside the four other services. */
+.service-feature { grid-row: span 2; }
+.service.service-feature > a { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+.service.service-feature > a:hover { border-color: var(--lime); }
+.service.service-feature p { color: #C3CADC; }
+.service.service-feature .service-price { background: rgba(255, 255, 255, .1); color: #FFFFFF; }
+.service.service-feature .service-go { color: var(--lime); }
+.service-kinds { margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.service-kinds li { padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); font-size: .82rem; font-weight: 600; }
 .service > a {
   height: 100%; min-height: 320px; padding: 26px; border-radius: 22px;
   display: flex; flex-direction: column;
@@ -432,6 +441,7 @@
 /* ─── Responsive ──────────────────────────────────────────────────── */
 @media (max-width: 1100px) {
   .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-feature { grid-row: auto; grid-column: 1 / -1; order: -1; }
   .site-nav-links a { padding: 0 12px; }
   .site-nav-user-name { display: none; }
 }

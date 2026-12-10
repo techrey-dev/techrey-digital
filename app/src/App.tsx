@@ -3,12 +3,16 @@ import { Route, Routes, useLocation } from "react-router"
 import { MotionConfig } from "motion/react"
 import { PublicLayout, ToastRegion } from "./components/ui"
 import { HomePage } from "./pages/HomePage"
-import { OrderFormPage } from "./pages/OrderFormPage"
-import { CustomerOrderPage } from "./pages/CustomerOrderPage"
-import { AccountOrdersPage, AdminLoginPage, LoginPage } from "./pages/AuthPages"
 import { WebMcpTools } from "./components/WebMcpTools"
 import { ErrorBoundary } from "./components/ErrorBoundary"
 import { FloatingWhatsApp } from "./components/FloatingWhatsApp"
+
+// Only the home page ships in the first bundle; other pages load when they are opened.
+const OrderFormPage = lazy(() => import("./pages/OrderFormPage").then((module) => ({ default: module.OrderFormPage })))
+const CustomerOrderPage = lazy(() => import("./pages/CustomerOrderPage").then((module) => ({ default: module.CustomerOrderPage })))
+const LoginPage = lazy(() => import("./pages/AuthPages").then((module) => ({ default: module.LoginPage })))
+const AdminLoginPage = lazy(() => import("./pages/AuthPages").then((module) => ({ default: module.AdminLoginPage })))
+const AccountOrdersPage = lazy(() => import("./pages/AuthPages").then((module) => ({ default: module.AccountOrdersPage })))
 
 const AdminPages = {
   Layout: lazy(() => import("./pages/admin/AdminPages").then((module) => ({ default: module.AdminLayout }))),
@@ -34,8 +38,8 @@ function RouteEffects() {
   return null
 }
 
-function AdminFallback() {
-  return <main className="app-state admin-loading" aria-busy="true"><span className="state-spinner" /><p>Memuat workspace ringan…</p></main>
+function PageFallback() {
+  return <main className="app-state admin-loading" aria-busy="true"><span className="state-spinner" /><p>Memuat halaman…</p></main>
 }
 
 function NotFound() {
@@ -48,7 +52,7 @@ export default function App() {
       <RouteEffects />
       <WebMcpTools />
       <ErrorBoundary>
-        <Suspense fallback={<AdminFallback />}>
+        <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route index element={<HomePage />} />
             <Route path="pesan" element={<OrderFormPage />} />

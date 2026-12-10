@@ -95,7 +95,7 @@ function customerView(order) {
 }
 
 async function createOrder(draft) {
-  const services = ["Dokumen & Penulisan", "PPT & Presentasi", "Coding & Website", "Bantuan & Review Tugas"]
+  const services = ["Dokumen & Penulisan", "Karya Ilmiah & Akademik", "PPT & Presentasi", "Coding & Website", "Bantuan & Review Tugas"]
   const purposes = ["Pribadi", "Sekolah", "Kuliah", "Organisasi", "Usaha"]
   if (!services.includes(draft.service) || !purposes.includes(draft.purpose)) throw new DomainRuleError("Layanan atau keperluan tidak valid.")
   if (typeof draft.customerName !== "string" || !draft.customerName.trim() || draft.customerName.length > 100) throw new DomainRuleError("Nama wajib diisi dan maksimal 100 karakter.")
