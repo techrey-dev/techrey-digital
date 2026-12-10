@@ -74,7 +74,7 @@ function useActiveSection(enabled: boolean) {
 
 // Liquid pill that slides between nav links with a jelly spring and keeps wobbling while it rests.
 function NavBlob() {
-  return <motion.span layoutId="nav-blob" className="nav-blob" transition={{ type: "spring", stiffness: 420, damping: 15, mass: 0.7 }} />
+  return <motion.span layoutId="nav-blob" className="nav-blob" transition={{ type: "spring", stiffness: 260, damping: 30, mass: 0.8 }} />
 }
 
 export function PublicLayout({ children }: { children: ReactNode }) {
@@ -102,7 +102,8 @@ export function PublicLayout({ children }: { children: ReactNode }) {
   const blobTarget = hovered ?? (pathname.startsWith("/akun/pesanan") ? "pesanan" : activeSection)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    // Two thresholds so the bar does not flip back and forth when the page rests near one point.
+    const onScroll = () => setScrolled((was) => (was ? window.scrollY > 8 : window.scrollY > 64))
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
