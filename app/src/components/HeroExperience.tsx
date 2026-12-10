@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react"
-import fallbackImage from "../assets/hero.webp"
+// A still render of the same 3D scene: phones see it instead of the scene, desktops see it while the scene loads.
+import fallbackImage from "../assets/hero-scene.webp"
 
 const LazyHeroScene = lazy(() => import("./HeroScene").then((module) => ({ default: module.HeroSceneCanvas })))
 
@@ -13,7 +14,7 @@ function canRenderWebGL() {
 }
 
 function Fallback() {
-  return <img className="hero-fallback" src={fallbackImage} fetchPriority="high" decoding="async" alt="Ilustrasi perangkat kerja digital untuk dokumen, presentasi, dan coding" />
+  return <img className="hero-fallback" src={fallbackImage} width={540} height={540} fetchPriority="high" decoding="async" alt="Ilustrasi perangkat kerja digital untuk dokumen, presentasi, dan coding" />
 }
 
 class SceneErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {

@@ -194,15 +194,17 @@ export function PublicLayout({ children }: { children: ReactNode }) {
             {open && (
               <motion.div
                 className="site-nav-sheet"
-                initial={{ clipPath: "circle(0% at calc(100% - 34px) -30px)" }}
-                animate={{ clipPath: "circle(150% at calc(100% - 34px) -30px)" }}
-                exit={{ clipPath: "circle(0% at calc(100% - 34px) -30px)" }}
-                transition={{ duration: 0.55, ease: [0.65, 0, 0.35, 1] }}
+                // Opacity and transform only, so the GPU animates it and it opens at once on phones.
+                initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformOrigin: "top right" }}
                 onClick={() => setOpen(false)}
               >
                 <nav aria-label="Navigasi mobile">
                   {[...NAV_LINKS.map((link) => ({ to: `/#${link.id}`, label: link.label })), { to: "/akun/pesanan", label: "Pesanan saya" }].map((link, index) => (
-                    <motion.div key={link.to} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 + 0.05 * index, type: "spring", stiffness: 300, damping: 20 }}>
+                    <motion.div key={link.to} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.02 * index, duration: 0.2, ease: [0.22, 1, 0.36, 1] }}>
                       <Link to={link.to} className="site-nav-sheet-link">
                         <span><small>0{index + 1}</small>{link.label}</span>
                         {link.to === "/akun/pesanan" && notificationCount > 0 ? <span className="nav-badge">{notificationCount}</span> : <ArrowUpRight />}
