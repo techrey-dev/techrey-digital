@@ -1,0 +1,1 @@
+function e(e,t){let n=(t||`6285198262541`).replace(/\D/g,``);return`https://wa.me/${n.startsWith(`0`)?`62${n.slice(1)}`:n}?text=${encodeURIComponent(e)}`}export{e as t};
