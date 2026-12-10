@@ -4,7 +4,7 @@ import { ContactShadows, Float, RoundedBox } from "@react-three/drei"
 import * as THREE from "three"
 import { useReducedMotion } from "motion/react"
 
-function DigitalDesk({ reducedMotion, compact }: { reducedMotion: boolean; compact: boolean }) {
+function DigitalDesk({ reducedMotion }: { reducedMotion: boolean }) {
   const group = useRef<THREE.Group>(null)
   const lime = useMemo(() => new THREE.MeshStandardMaterial({ color: "#c9f66c", roughness: 0.45 }), [])
 
@@ -18,7 +18,7 @@ function DigitalDesk({ reducedMotion, compact }: { reducedMotion: boolean; compa
 
   return (
     <Float speed={reducedMotion ? 0 : 1.4} rotationIntensity={reducedMotion ? 0 : 0.08} floatIntensity={reducedMotion ? 0 : 0.22}>
-      <group ref={group} rotation={[-0.08, -0.2, 0.02]} position={[0, compact ? -0.12 : -0.25, 0]} scale={compact ? 0.72 : 1}>
+      <group ref={group} rotation={[-0.08, -0.2, 0.02]} position={[0, -0.25, 0]}>
         <RoundedBox args={[3.25, 0.14, 2.05]} radius={0.1} smoothness={4} position={[0, -0.72, 0.32]} rotation={[-0.09, 0, 0]}>
           <meshStandardMaterial color="#b8c3d8" metalness={0.72} roughness={0.25} />
         </RoundedBox>
@@ -100,21 +100,30 @@ export function HeroSceneCanvas({ compact = false }: { compact?: boolean }) {
     observer.observe(node)
     return () => observer.disconnect()
   }, [])
-  const frameloop = reducedMotion ? "demand" : onScreen ? "always" : "never"
+  // Also pause while the mobile menu is open (PublicLayout sends "techrey:menu").
+  const [menuOpen, setMenuOpen] = useState(false)
+  useEffect(() => {
+    const onMenu = (event: Event) => setMenuOpen(Boolean((event as CustomEvent<boolean>).detail))
+    window.addEventListener("techrey:menu", onMenu)
+    return () => window.removeEventListener("techrey:menu", onMenu)
+  }, [])
+  const frameloop = reducedMotion ? "demand" : onScreen && !menuOpen ? "always" : "never"
   return (
     <div ref={wrapper} style={{ width: "100%", height: "100%" }}>
     <Canvas
       aria-label="Objek 3D perangkat kerja digital yang mengikuti gerak pointer"
-      camera={{ position: [0, compact ? 0.18 : 0.35, compact ? 5.1 : 5.6], fov: compact ? 48 : 42 }}
+      // Same framing on every screen (the panel is square everywhere), matching the still image.
+      camera={{ position: [0, 0.35, 5.6], fov: 42 }}
+      // Phones: no antialiasing (costly there) but a 1.5x pixel ratio, which keeps edges smooth, plus a smaller shadow map.
       dpr={reducedMotion ? 1 : [1, 1.5]}
       frameloop={frameloop}
-      gl={{ antialias: !reducedMotion, alpha: true, powerPreference: "default" }}
+      gl={{ antialias: !reducedMotion && !compact, alpha: true, powerPreference: compact ? "low-power" : "default" }}
     >
       <ambientLight intensity={1.5} />
       <directionalLight position={[4, 6, 5]} intensity={3.2} color="#ffffff" />
       <pointLight position={[-4, 1, 3]} intensity={5} color="#6180ff" />
-      <DigitalDesk reducedMotion={reducedMotion} compact={compact} />
-      <ContactShadows position={[0, -1.1, 0]} opacity={0.32} scale={6.5} blur={2.4} far={3.5} resolution={reducedMotion ? 128 : 256} />
+      <DigitalDesk reducedMotion={reducedMotion} />
+      <ContactShadows position={[0, -1.1, 0]} opacity={0.32} scale={6.5} blur={2.4} far={3.5} resolution={reducedMotion || compact ? 128 : 256} />
     </Canvas>
     </div>
   )

@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react"
-// A still render of the same 3D scene: phones see it instead of the scene, desktops see it while the scene loads.
+// A still render of the same 3D scene, shown while the scene loads and wherever the scene is skipped.
 import fallbackImage from "../assets/hero-scene.webp"
 
 const LazyHeroScene = lazy(() => import("./HeroScene").then((module) => ({ default: module.HeroSceneCanvas })))
@@ -23,9 +23,14 @@ class SceneErrorBoundary extends Component<{ children: ReactNode }, { failed: bo
   render() { return this.state.failed ? <Fallback /> : this.props.children }
 }
 
-// The 3D scene (three.js, ~230 KB gzipped) is only worth it on large screens. Phones, data savers and
-// reduced-motion users get the still image, which is also what everyone sees while the scene loads.
-const LARGE_SCREEN = "(min-width: 1024px)"
+// The 3D scene (three.js, ~230 KB gzipped) runs on phones too, in a lighter mode (see HeroScene).
+// Data savers, reduced-motion users and very weak devices keep the still image.
+const COMPACT_SCREEN = "(max-width: 760px)"
+
+function isWeakDevice() {
+  const nav = navigator as Navigator & { deviceMemory?: number }
+  return (nav.deviceMemory !== undefined && nav.deviceMemory <= 2) || (navigator.hardwareConcurrency || 4) <= 2
+}
 
 function whenIdle(callback: () => void) {
   const idle = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback
@@ -39,14 +44,14 @@ function whenIdle(callback: () => void) {
 
 export function HeroExperience() {
   const webgl = useMemo(() => canRenderWebGL(), [])
-  const [large, setLarge] = useState(() => window.matchMedia(LARGE_SCREEN).matches)
+  const [compact, setCompact] = useState(() => window.matchMedia(COMPACT_SCREEN).matches)
   const [ready, setReady] = useState(false)
   const preferLite = window.matchMedia("(prefers-reduced-motion: reduce)").matches || Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData)
-  const useScene = webgl && !preferLite && large
+  const useScene = webgl && !preferLite && !isWeakDevice()
 
   useEffect(() => {
-    const media = window.matchMedia(LARGE_SCREEN)
-    const update = () => setLarge(media.matches)
+    const media = window.matchMedia(COMPACT_SCREEN)
+    const update = () => setCompact(media.matches)
     media.addEventListener("change", update)
     return () => media.removeEventListener("change", update)
   }, [])
@@ -65,7 +70,7 @@ export function HeroExperience() {
   return (
     <SceneErrorBoundary>
       <Suspense fallback={<Fallback />}>
-        <LazyHeroScene compact={false} />
+        <LazyHeroScene compact={compact} />
       </Suspense>
     </SceneErrorBoundary>
   )

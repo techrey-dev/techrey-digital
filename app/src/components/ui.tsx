@@ -109,6 +109,11 @@ export function PublicLayout({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
+  // Tell the hero 3D scene to pause while the mobile menu is open, so the menu animates smoothly.
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("techrey:menu", { detail: open }))
+  }, [open])
+
   useEffect(() => {
     if (!open) return
     const closeOnEscape = (event: KeyboardEvent) => {
